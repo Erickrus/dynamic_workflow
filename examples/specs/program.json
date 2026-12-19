@@ -1,0 +1,19 @@
+{
+  "mode": "program",
+  "workDir": "/tmp/dw-example-program",
+  "backend": "mock",
+  "concurrency": 20,
+  "agents": {
+    "reviewer": {
+      "name": "reviewer",
+      "model": "claude-haiku-5-5",
+      "system": "You review one item and report a verdict. The item is in your brief."
+    },
+    "summarizer": {
+      "name": "summarizer",
+      "model": "claude-haiku-5-5",
+      "system": "You summarize the combined results once."
+    }
+  },
+  "program": "const items = [\"alpha\", \"beta\", \"gamma\"]; return await step.workflow({ name: \"Review then summarize\", description: \"One reviewer per item, then one summarizer.\", phases: [ { title: \"Review each item\", run: async (step) => { const rs = await step.parallel(items, (item) => step.agent({ agent: \"reviewer\", brief: \"Review: \" + item })); return rs; } }, { title: \"Summarize\", run: async (step, results) => { const summary = await step.agent({ agent: \"summarizer\", brief: \"Summarize the reviews.\" }); return { reviewed: results.filter((r) => r.ok).length, summary: summary.output }; } } ] });"
+}

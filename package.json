@@ -1,0 +1,33 @@
+{
+  "name": "dynamic-workflow",
+  "version": "0.1.0",
+  "description": "A working, self-contained implementation of a Claude Managed Agents 'dynamic workflow': a lead agent emits a multi-agent workflow program (the `step` DSL) that the engine executes across worker agents.",
+  "type": "module",
+  "engines": {
+    "node": ">=23.6.0"
+  },
+  "bin": {
+    "dynamic-workflow": "./src/run.ts",
+    "dynamic-workflow-visualize": "./src/visualize.ts"
+  },
+  "scripts": {
+    "test": "node --test \"test/*.test.ts\"",
+    "example": "node examples/basic.ts",
+    "run-workflow": "node src/run.ts",
+    "visualize": "node src/visualize.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {},
+  "optionalDependencies": {
+    "@anthropic-ai/sdk": "^0.39.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.0"
+  },
+  "keywords": [
+    "claude",
+    "managed-agents",
+    "dynamic-workflow"
+  ],
+  "license": "MIT"
+}
