@@ -150,11 +150,17 @@ starts no agents and spawns no processes.
 
 ## Backends
 
-- `acp` — run workers on opencode (real work). Default for real jobs.
+Set the spec's `"backend"` field to the worker agent you run, matching the
+agent you are:
+
+- `acp` — run workers on opencode. Use this when **you are opencode**.
+- `pi` — run workers on pi. Use this when **you are pi**.
 - `mock` — deterministic, offline (fast dry run / testing the shape).
 - `claude` — the Anthropic Messages API directly (needs `ANTHROPIC_API_KEY`).
 
-Start with `mock` to validate the workflow **shape**, then switch to `acp`.
+Start with `mock` to validate the workflow **shape**, then switch to the real
+backend for the agent you are (`acp` or `pi`). If you omit `"backend"` it
+defaults to `mock`.
 
 ### Worker permissions (acp backend)
 
