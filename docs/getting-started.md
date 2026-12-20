@@ -85,6 +85,29 @@ child process's stdio, an HTTP/SSE side channel for auto-answering interactive
 questions, and a local filesystem bridge for `fs/read_text_file` /
 `fs/write_text_file`.
 
+## Use the pi backend
+
+Instead of opencode, you can drive a local [pi](https://github.com/earendil-works/pi)
+coding agent over its RPC mode (`pi --mode rpc`). Each agent gets its own
+`pi --mode rpc` process and session, so every worker has an isolated context.
+Requires the `pi` CLI on `PATH`.
+
+`PiBackend` is a drop-in `Backend` with the same options as `AcpBackend`:
+
+- `bin` — pi executable (default `"pi"`).
+- `cwd` — working directory for every client (defaults to the run's working
+  directory).
+- `injectSystem` — `"prepend-first"` (default) / `"every"` / `"none"`.
+- `reuseSessionAcrossTurns` — keep one session across an agent's turns instead
+  of a fresh session per turn (default `false`).
+- `modelMap` — rewrite the model id pi receives (e.g. add a provider prefix).
+
+The transport is a TypeScript port of `chat/acp_pi.py`: JSONL over the child
+process's stdio — `prompt` / `new_session` / `set_model` / `get_state` /
+`get_last_assistant_text` commands, with `message_update` (text deltas) and
+`agent_settled` events. Pi auto-approves tool calls; the client passes
+`--approve` so project resources load without an interactive trust prompt.
+
 ## Notes on the mock backend
 
 `MockBackend` implements the same contract as the Claude backend but with no

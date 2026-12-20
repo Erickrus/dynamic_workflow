@@ -56,19 +56,21 @@ ls -l ~/.config/opencode/skills/        # dynamic-workflow -> .../skills/dynamic
 
 The skill invokes the **globally installed** `dynamic-workflow` /
 `dynamic-workflow-visualize` commands, so no `$LIB` env var is needed — just
-make sure the commands are on the `PATH` of the environment opencode launches
-(npm's global `bin` normally is).
+make sure the commands are on the `PATH` of the environment the lead agent
+launches (npm's global `bin` normally is).
 
-## 3. Requirements for real runs (the `acp` backend)
+## 3. Requirements for real runs (the `acp` / `pi` backends)
 
-To run workers on opencode (not the mock), the `opencode` CLI must be on `PATH`:
+To run workers on opencode, the `opencode` CLI must be on `PATH`; to run workers
+on pi, the `pi` CLI must be on `PATH`:
 
 ```bash
 which opencode && opencode --version    # the acp backend spawns `opencode acp`
+which pi && pi --version                # the pi backend spawns `pi --mode rpc`
 ```
 
-No API key is needed for the `acp` or `mock` backends. The optional `claude`
-backend needs `npm install @anthropic-ai/sdk` and `ANTHROPIC_API_KEY`.
+No API key is needed for the `acp`, `pi`, or `mock` backends. The optional
+`claude` backend needs `npm install @anthropic-ai/sdk` and `ANTHROPIC_API_KEY`.
 
 ## 4. Confirm the end-to-end path
 
@@ -82,11 +84,14 @@ dynamic-workflow examples/specs/program.json
 # real run on opencode workers: edit a spec to "backend": "acp" and point
 # workDir at an absolute path, then:
 dynamic-workflow /path/to/your-spec.json
+
+# real run on pi workers: same, but "backend": "pi"
+dynamic-workflow /path/to/your-spec.json
 ```
 
 Once the skill is installed and the commands are on `PATH`, just talk to
-opencode: when a job is large and splittable, the lead agent reads the skill,
-designs a workflow, previews it, and runs it.
+opencode or pi: when a job is large and splittable, the lead agent reads the
+skill, designs a workflow, previews it, and runs it.
 
 ## The spec file `dynamic-workflow` runs
 
@@ -107,7 +112,8 @@ minimal shape:
 ```
 
 - `workDir` — the working directory each worker runs in (its `cwd`).
-- `backend` — `acp` (opencode workers), `mock` (offline dry-run), or `claude`.
+- `backend` — `acp` (opencode workers), `pi` (pi workers), `mock` (offline
+  dry-run), or `claude`.
 - `agents` — the worker agents the `program` may call by name.
 - `program` — the body of an async function of `step` (the `step` DSL). See
   [`workflow-dsl.md`](./workflow-dsl.md) and [`skills/dynamic-workflow/SKILL.md`](../skills/dynamic-workflow/SKILL.md).
@@ -117,4 +123,5 @@ minimal shape:
 - [ ] `npm install -g .` succeeded; `dynamic-workflow` / `dynamic-workflow-visualize` resolve.
 - [ ] `skills/dynamic-workflow` symlinked into opencode's skills dir.
 - [ ] `opencode` on `PATH` (only needed for `backend: "acp"`).
+- [ ] `pi` on `PATH` (only needed for `backend: "pi"`).
 - [ ] `dynamic-workflow-visualize examples/specs/program.json --format tree` prints a tree.

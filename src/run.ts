@@ -22,7 +22,7 @@ import { compileProgram, executeWorkflowProgram } from "./workflow/dynamic.ts";
  * clean for the caller to parse.
  */
 
-type BackendKind = "mock" | "claude" | "acp";
+type BackendKind = "mock" | "claude" | "acp" | "pi";
 
 interface ProgramSpec {
   mode: "program";
@@ -47,6 +47,10 @@ async function makeBackend(kind: BackendKind | undefined, workDir: string): Prom
   if (kind === "claude") {
     const { ClaudeBackend } = await import("./backends/claude.ts");
     return new ClaudeBackend();
+  }
+  if (kind === "pi") {
+    const { PiBackend } = await import("./backends/pi.ts");
+    return new PiBackend({ cwd: workDir });
   }
   if (kind === "mock" || kind === undefined) {
     const { MockBackend } = await import("./backends/mock.ts");

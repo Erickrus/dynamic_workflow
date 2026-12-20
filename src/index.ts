@@ -20,6 +20,8 @@ export { MockBackend } from "./backends/mock.ts";
 export { ClaudeBackend } from "./backends/claude.ts";
 export { AcpBackend, AcpClient } from "./backends/acp.ts";
 export type { AcpBackendOptions, AcpClientLike } from "./backends/acp.ts";
+export { PiBackend, PiClient } from "./backends/pi.ts";
+export type { PiBackendOptions, PiClientLike } from "./backends/pi.ts";
 export type { Backend, StepResultLike } from "./backends/backend.ts";
 
 export {

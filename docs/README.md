@@ -53,6 +53,7 @@ src/
     mock.ts                # deterministic, offline backend (default)
     claude.ts              # real Claude Messages API backend (optional)
     acp.ts                 # opencode backend over ACP (AcpClient + AcpBackend)
+    pi.ts                  # pi backend over RPC mode (PiClient + PiBackend)
   index.ts                 # public exports
   run.ts                   # spec-file runner (program mode)
   visualize.ts             # read-only workflow shape visualizer
